@@ -1,302 +1,196 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <title>ConexiónPV - Inicio</title>
-    <link rel="icon" href="images/logo.png" type="image/png" />
-    <style>
-      /* ---------- ESTILOS GLOBALES ---------- */
-      html {
-        background-color: #022359;
-      }
-
-      body {
-        margin: 0;
-        font-family: "Segoe UI", Arial, sans-serif;
-        background: #f7f9fc;
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
-      }
-
-      /* ---------- MENU (AHORA STICKY) ---------- */
-      .menu {
-        background: #0b468c;
-        color: white;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0 40px;
-        height: 50px;
-        /* Truco para que el menú se quede pegado al hacer scroll */
-        position: sticky;
-        top: 0;
-        z-index: 1000;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); /* Sombrita para cuando haces scroll */
-      }
-
-      .menu ul {
-        list-style: none;
-        display: flex;
-        gap: 30px;
-        margin: 0;
-        padding: 0;
-        height: 100%;
-      }
-
-      .menu ul li {
-        font-weight: 600;
-        font-size: 14px;
-        height: 100%;
-        box-sizing: border-box;
-      }
-
-      /* ESTILO PARA LOS ENLACES DEL MENÚ */
-      .menu ul li a {
-        text-decoration: none;
-        color: inherit;
-        display: flex;
-        align-items: center;
-        height: 100%;
-        transition: 0.2s;
-      }
-
-      .menu ul li a:hover {
-        color: #fbbc04;
-      }
-
-      /* ACTIVO - INICIO */
-      .menu ul li.activo {
-        color: #fbbc04;
-        border-bottom: 4px solid #fbbc04;
-        padding-top: 4px;
-      }
-
-      /* CONTACTO EN EL MENU */
-      .contacto {
-        display: flex;
-        align-items: center;
-        gap: 15px;
-        font-size: 14px;
-      }
-
-      .contacto a {
-        display: flex;
-        align-items: center;
-        color: white;
-        text-decoration: none;
-      }
-
-      .icono {
-        width: 18px;
-        margin-right: 6px;
-      }
-
-      .separador {
-        width: 1px;
-        height: 20px;
-        background-color: rgba(255, 255, 255, 0.5);
-      }
-
-      /* ---------- BANNER ---------- */
-      .banner img {
-        width: 100%;
-        display: block;
-      }
-
-      /* ---------- CONTENIDO PRINCIPAL ---------- */
-      .contenido-principal {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-
-      /* ---------- BIENVENIDA ---------- */
-      .bienvenida {
-        text-align: center;
-        padding: 60px 20px 30px;
-      }
-
-      .bienvenida h1 {
-        font-size: 34px;
-        font-style: italic;
-        font-weight: 800;
-        margin-bottom: 5px;
-        color: #000;
-      }
-
-      .bienvenida span {
-        color: #0d6efd;
-      }
-
-      .bienvenida p {
-        font-size: 18px;
-        color: #444;
-        font-style: italic;
-        margin-top: 5px;
-      }
-
-      /* ---------- SERVICIOS ---------- */
-      .servicios {
-        display: flex;
-        justify-content: center;
-        gap: 30px;
-        padding: 30px 40px 100px;
-        flex-wrap: wrap;
-        position: relative;
-        z-index: 2;
-      }
-
-      .card {
-        background: #fcfcfc;
-        width: 250px;
-        padding: 40px 20px;
-        border-radius: 12px;
-        text-align: center;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-        transition: 0.3s;
-        border-bottom: 6px solid #0d6efd;
-      }
-
-      .card:hover {
-        transform: translateY(-5px);
-      }
-
-      .card img {
-        width: 60px;
-        height: 50px;
-        margin-bottom: 15px;
-        object-fit: contain;
-      }
-
-      .card h3 {
-        margin: 10px 0 5px;
-        font-size: 17px;
-        font-weight: 700;
-        color: #222;
-      }
-
-      .card h3.azul {
-        color: #0b468c;
-      }
-
-      .card p {
-        color: #555;
-        font-size: 15px;
-        margin: 0;
-        font-style: italic;
-      }
-
-      /* ---------- CONTENEDOR CURVO ---------- */
-      .fondo-curvo {
-        background: #022359;
-        height: 60px;
-        border-radius: 100% 100% 0 0 / 100% 100% 0 0;
-        margin-top: -80px;
-        position: relative;
-        z-index: 1;
-      }
-
-      /* ---------- FOOTER ---------- */
-      .footer {
-        background: #022359;
-        color: white;
-        padding: 20px 40px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        font-size: 13px;
-        position: relative;
-        z-index: 2;
-      }
-
-      .redes {
-        display: flex;
-        gap: 12px;
-        align-items: center;
-      }
-
-      .redes img {
-        width: 30px;
-        height: 30px;
-        cursor: pointer;
-        border-radius: 50%;
-      }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para ti</title>
+    <!-- Tipografías Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
   </head>
-
   <body>
-    <div class="menu">
-      <ul>
-        <li class="activo"><a href="index.html">INICIO</a></li>
-        <li><a href="servicios.html">SERVICIOS</a></li>
-        <li><a href="nosotros.html">NOSOTROS</a></li>
-        <li><a href="contacto.html">CONTACTO</a></li>
-      </ul>
+    <!-- Audio de fondo -->
+    <audio id="bg-music" loop preload="auto">
+      <source src="cancion.mp3" type="audio/mpeg" />
+    </audio>
 
-      <div class="contacto">
-        <a href="https://wa.me/523221507087">
-          <img src="images/WhatsApp.webp" class="icono" alt="WA" />
-          +52 322 150 7087
-        </a>
-        <div class="separador"></div>
-        <a href="mailto:conexionpv@gmail.com">
-          <img
-            src="images/email.webp"
-            class="icono"
-            alt="Email"
-            style="filter: brightness(0) invert(1)"
-          />
-          conexionpv@gmail.com
-        </a>
+    <!-- Pantalla de bienvenida -->
+    <div id="welcome-screen" class="welcome-overlay">
+      <div class="welcome-card">
+        <span class="welcome-date">21 · 05 · 2024</span>
+        <h1>Antes de empezar...</h1>
+        <p>
+          Sube un poco el volumen y tómate un minuto para leer esto con calma.
+        </p>
+        <button id="open-btn" class="btn-primary">Abrir carta</button>
       </div>
     </div>
 
-    <div class="banner">
-      <img src="images/banner1.svg" alt="Banner ConexiónPV" />
-    </div>
+    <!-- Botón flotante de música -->
+    <button
+      id="music-toggle"
+      class="music-fab hidden"
+      aria-label="Pausar o reproducir música"
+    >
+      <span id="music-icon">❚❚</span>
+      <span id="music-label">Pausar música</span>
+    </button>
 
-    <div class="contenido-principal">
-      <div class="bienvenida">
-        <h1>
-          <i>BIENVENIDO A <span>CONEXIÓNPV</span></i>
-        </h1>
-        <p>Expertos en tecnología a su servicio.</p>
-      </div>
+    <!-- Contenido principal de la carta -->
+    <main id="letter-content" class="container hidden">
+      <header class="letter-header fade-in">
+        <p class="subtitle">Una última nota</p>
+        <div class="divider"></div>
+      </header>
 
-      <div class="servicios">
-        <div class="card">
-          <img src="images/icon.png" alt="Soporte Técnico" />
-          <h3>Soporte Técnico</h3>
-          <p>Rápido y confiable</p>
+      <!-- Bloque 1 -->
+      <section class="story-block fade-in">
+        <p>
+          Probablemente te preguntes qué es esto. Hace un mes que te mandé el
+          último "hola"; a lo mejor me estás devolviendo lo que yo hice la
+          última vez que hablamos, y está bien, lo entiendo, solo quiero que
+          sepas que estas son mis últimas patadas de ahogado.
+        </p>
+      </section>
+
+      <!-- Polaroid 1 -->
+      <figure class="polaroid rotate-left fade-in">
+        <div class="polaroid-img-wrapper">
+          <img src="foto1.jpeg" alt="Recuerdo 1" />
         </div>
+        <figcaption>21 de mayo de 2024</figcaption>
+      </figure>
 
-        <div class="card">
-          <img src="images/icon0.png" alt="Seguridad" />
-          <h3>Seguridad Electrónica</h3>
-          <p>Cámaras y más</p>
-        </div>
+      <!-- Bloque 2 -->
+      <section class="story-block fade-in">
+        <p>
+          Todo inició un 21 de mayo del 2024. La hora fue como a las 10 o 11 de
+          la noche cuando me respondiste ese mensaje. Recuerdo que iba a ir a un
+          examen de matemáticas y me daba miedo que alguien se te declarara
+          cuando yo no estuviera, entonces primero traté de decírtelo en
+          persona, pero no pude, así que todo el trayecto a Guadalajara estuve
+          pensando cómo decirte mis sentimientos.
+        </p>
+        <p>
+          Recuerdo nuestro primer beso, que pasó porque tú giraste la cabeza y
+          te di un beso en la boca cuando te lo iba a dar en la mejilla; pasaron
+          muchas cosas juntos.
+        </p>
+      </section>
 
-        <div class="card">
-          <img src="images/icon1.png" alt="Redes" />
-          <h3>Redes e Instalaciones</h3>
-          <p>Profesionales</p>
+      <!-- Polaroid 2 -->
+      <figure class="polaroid rotate-right fade-in">
+        <div class="polaroid-img-wrapper">
+          <img src="foto2.jpeg" alt="Recuerdo 2" />
         </div>
+        <figcaption></figcaption>
+      </figure>
+
+      <!-- Bloque 3 -->
+      <section class="story-block fade-in">
+        <p>
+          Todo terminó el 2 de febrero del 2026 a las 2:37. Hace unos días
+          estaba checando mi galería de fotos y encontré una captura que hice
+          cuando me mandaste ese último mensaje. Sé que las cosas esa vez
+          terminaron mal, ya que yo me equivoqué al no responder, pero en ese
+          momento sentía que ya no había un futuro en eso. A veces llegué a
+          dudar si fue lo mejor, pero mi corazón me decía que sí.
+        </p>
+      </section>
+
+      <!-- Polaroid 3 (Horizontal) -->
+      <figure class="polaroid polaroid-horizontal rotate-left fade-in">
+        <div class="polaroid-img-wrapper">
+          <img src="foto3.jpeg" alt="Recuerdo 3" />
+        </div>
+        <figcaption>Tu ultimo mensaje</figcaption>
+      </figure>
+
+      <!-- Bloque 4 -->
+      <section class="story-block fade-in">
+        <p>
+          Después de eso no hablamos por un gran tiempo por alguna u otra razón,
+          hasta que yo te mandé un mensaje el 5 de julio, si mal no recuerdo.
+        </p>
+        <p>
+          Al principio solo pensaba en dejar las cosas bien entre ambos, pero
+          seguimos hablando olvidando el pasado —o bueno, eso sentí yo, no sé
+          tú—. En un momento llegué a pensar en que podía haber una segunda
+          oportunidad para ambos, solo que a veces tenía el pensamiento de que
+          no y así, entonces dejé que fluyeran las cosas, pero pues me dejaste
+          de responder, a lo mejor porque no tenías tiempo o estabas ocupada o
+          por alguna otra razón.
+        </p>
+        <p>
+          Recuerdo que el día que hice el examen para la uni te mandé mensaje y
+          sentí feo que tardara en llegar tu respuesta, porque esperaba que me
+          desearas suerte o algo así, y al final preferí tardar en contestarte.
+          Después ya no hubo respuesta, ni un "hola" ni un aviso de que estabas
+          ocupada; a mí no me importaba si tardabas mientras me dijeras que
+          estabas ocupada o algo por el estilo. A lo mejor antes te hice sentir
+          que sí o no sé, pero la verdad, si me decías que estabas ocupada, te
+          iba a entender.
+        </p>
+      </section>
+
+      <!-- Polaroid 4 -->
+      <figure class="polaroid rotate-right fade-in">
+        <div class="polaroid-img-wrapper">
+          <img src="foto4.jpeg" alt="Recuerdo 4" />
+        </div>
+        <figcaption>Siempre te voy a apreciar</figcaption>
+      </figure>
+
+      <!-- Sección Collage Final -->
+      <section class="collage-section fade-in">
+        <h2 class="collage-title">Pequeños recuerdos que se quedan</h2>
+        <div class="polaroid-collage">
+          <figure class="collage-item item-1" data-caption="Momentos bonitos">
+            <img src="collage1.jpeg" alt="Recuerdo collage 1" />
+            <figcaption>Cute memory</figcaption>
+          </figure>
+          <figure class="collage-item item-2" data-caption="Siempre contigo">
+            <img src="collage2.jpeg" alt="Recuerdo collage 2" />
+            <figcaption>Una foto tuya</figcaption>
+          </figure>
+          <figure class="collage-item item-3" data-caption="Risas">
+            <img src="collage3.jpeg" alt="Recuerdo collage 3" />
+            <figcaption>Otra foto tuya</figcaption>
+          </figure>
+          <figure class="collage-item item-4" data-caption="Gracias por todo">
+            <img src="collage4.jpeg" alt="Recuerdo collage 4" />
+            <figcaption>La camisa que te regale</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Cierre destacado -->
+      <footer class="closing-card fade-in">
+        <p>
+          Sabes, no pasa nada si no respondes o si no lo ves; solo quiero estar
+          en paz conmigo mismo. Además, quiero que sepas que te amo, te quiero y
+          te aprecio. La verdad, me hubiera gustado tener esa segunda
+          oportunidad de dejar atrás todo y haber podido intentar algo contigo.
+          Hoy entiendo que las cosas se dieron así y tendré que vivir con las
+          decisiones que tomé.
+        </p>
+        <p class="signature">Cuídate, flaca.</p>
+      </footer>
+    </main>
+
+    <!-- Visor ampliado al tocar una foto del collage -->
+    <div id="photo-modal" class="photo-modal hidden">
+      <div class="modal-polaroid">
+        <img id="modal-img" src="" alt="Foto ampliada" />
+        <p id="modal-caption"></p>
       </div>
     </div>
 
-    <div class="fondo-curvo"></div>
-
-    <div class="footer">
-      <div>© 2026 ConexiónPV - Todos los derechos reservados.</div>
-
-      <div class="redes">
-        <img src="images/Facebook.png" alt="Facebook" />
-        <a href="https://wa.me/523221507087">
-          <img src="images/WhatsApp.webp" class="icono" alt="WA" />
-        </a>
-      </div>
-    </div>
+    <script src="script.js"></script>
   </body>
 </html>
