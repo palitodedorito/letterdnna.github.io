@@ -13,19 +13,34 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalImg = document.getElementById("modal-img");
   const modalCaption = document.getElementById("modal-caption");
 
-  // Volumen inicial suave (35%)
-  bgMusic.volume = 0.2;
+  // Volumen objetivo suave (20%)
+  const TARGET_VOLUME = 0.2;
+  bgMusic.volume = TARGET_VOLUME;
 
-  // Abrir carta e iniciar música
+  // Abrir carta e iniciar música con entrada gradual
   openBtn.addEventListener("click", () => {
     welcomeScreen.classList.add("fade-out");
     letterContent.classList.remove("hidden");
     musicToggle.classList.remove("hidden");
 
-    bgMusic.play().catch(() => {
-      musicIcon.textContent = "▶";
-      musicLabel.textContent = "Reproducir música";
-    });
+    bgMusic.volume = 0.02;
+    bgMusic
+      .play()
+      .then(() => {
+        const fadeInterval = setInterval(() => {
+          if (bgMusic.volume + 0.02 < TARGET_VOLUME) {
+            bgMusic.volume = Number((bgMusic.volume + 0.02).toFixed(2));
+          } else {
+            bgMusic.volume = TARGET_VOLUME;
+            clearInterval(fadeInterval);
+          }
+        }, 120);
+      })
+      .catch(() => {
+        bgMusic.volume = TARGET_VOLUME;
+        musicIcon.textContent = "▶";
+        musicLabel.textContent = "Reproducir música";
+      });
 
     setTimeout(() => {
       welcomeScreen.classList.add("hidden");
@@ -57,9 +72,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Cerrar visor al tocar fuera o sobre la foto
+  // Cerrar visor al tocar fuera, sobre la foto o presionar Escape
   photoModal.addEventListener("click", () => {
     photoModal.classList.add("hidden");
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !photoModal.classList.contains("hidden")) {
+      photoModal.classList.add("hidden");
+    }
   });
 
   // Animación suave de aparición al hacer scroll
@@ -74,7 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         });
       },
-      { threshold: 0.12 },
+      { threshold: 0.12 }
     );
 
     elements.forEach((el) => observer.observe(el));
